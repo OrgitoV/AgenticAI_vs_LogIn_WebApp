@@ -11,6 +11,9 @@ from dotenv import load_dotenv
 from datetime import datetime, timedelta
 from pathlib import Path
 import sqlite3
+##################################################
+# For Example: https://github.com/miguelgrinberg/two-factor-auth-flask/blob/master/app.py
+##################################################
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "app.db"
@@ -39,6 +42,7 @@ def login():
                 if bcrypt.checkpw(entered_password.encode('utf-8'), user[2]):
                     # verify 2FA
                     totp = pyotp.TOTP(user[3])
+                    # CONTINUE HERE & TOTP VERIFY PAGE
                     
 
     return render_template('login.html')
