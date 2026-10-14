@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <title>Verify TOTP</title>
+    </head>
+    <body>
+        <header>
+            <h1>Verify TOTP</h1>
+            <p>Please enter the code from your authenticator app.</p>
+        </header>
+        <form id="verify-totp-form" method="POST" action="{{ url_for('verify_totp') }}">
+            <input type="text" name="totp_code" required>
+            <button type="submit">Verify</button>
+        </form>
+    </body>
+</html>
