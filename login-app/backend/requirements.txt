@@ -5,3 +5,4 @@ pyotp
 bcrypt
 pyjwt
 python-dotenv
+qrcode[pil]

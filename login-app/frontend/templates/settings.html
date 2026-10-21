@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+    <title>Account Settings</title>
+</head>
+<body>
+    <main class="settings-card">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ACCOUNT</p>
+                <h1>Settings</h1>
+            </div>
+            <a class="outline-button" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+        </header>
+
+        <section class="settings-section">
+            <h2>Profile</h2>
+            <div class="detail-row"><span>Name</span><strong>{{ user['name'] }}</strong></div>
+            <div class="detail-row"><span>Email</span><strong>{{ user['email'] }}</strong></div>
+        </section>
+
+        <section class="settings-section">
+            <h2>Multi-factor authentication</h2>
+            {% if user['mfa_enabled'] %}
+                <p class="status status-good"><span></span>MFA is enabled for your account.</p>
+            {% else %}
+                <p class="status status-pending"><span></span>MFA is not enabled.</p>
+                <p class="muted">Add an authenticator app to improve your account security.</p>
+                <a class="primary-button" href="{{ url_for('setup_mfa') }}">Set up MFA</a>
+            {% endif %}
+        </section>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button class="text-button" type="submit">Log out</button>
+        </form>
+    </main>
+</body>
+</html>

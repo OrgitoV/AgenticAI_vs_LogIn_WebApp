@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <link rel = "stylesheet" href = "{{ url_for('static', filename = 'css/dashboard.css') }}">
+        <title>Dashboard</title>
+    </head>
+    <body class="app-page">
+        <main class="dashboard-shell">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">SECURITY APP</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <a class="outline-button" href="{{ url_for('settings') }}">Account settings</a>
+            </header>
+
+            <section class="welcome-panel">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h2>Welcome, {{ user['name'] or 'User' }}</h2>
+                    <p>Your account is ready. Manage your profile and security preferences below.</p>
+                </div>
+                <div class="avatar">
+                    {{ (user['name'] or 'U')[0]|upper }}
+                </div>
+            </section>
+
+            <section class="info-grid">
+                <article class="info-card">
+                    <p class="card-label">Profile</p>
+                    <h2>{{ user['name'] or 'N/A' }}</h2>
+                    <p>{{ user['email'] or 'N/A' }}</p>
+                </article>
+                <article class="info-card">
+                    <p class="card-label">Account security</p>
+                    <p class="status {{ 'status-good' if user['mfa_enabled'] else 'status-pending' }}">
+                        <span></span>
+                        MFA {{ 'enabled' if user['mfa_enabled'] else 'not enabled' }}
+                    </p>
+                    <a href="{{ url_for('settings') }}">Review security settings</a>
+                </article>
+            </section>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button class="text-button" type="submit">Log out</button>
+            </form>
+        </main>
+    </body>
+</html>

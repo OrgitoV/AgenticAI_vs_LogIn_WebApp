@@ -1,0 +1,23 @@
+@import url("dashboard.css");
+@import url("login.css");
+
+.setup-card {
+    width: min(100%, 52rem);
+    margin: 0 auto;
+    padding: 2.25rem;
+    background: var(--white);
+    border-top: 5px solid var(--tan);
+    border-radius: 1rem;
+    box-shadow: 0 1rem 3rem rgba(15, 30, 63, .12);
+}
+.back-link { display: inline-block; margin-bottom: 1.5rem; font-size: .9rem; }
+.setup-layout { display: grid; grid-template-columns: 16rem 1fr; gap: 2rem; align-items: center; margin: 1.5rem 0; }
+.qr-panel { padding: 1rem; border: 1px solid var(--line); border-radius: .8rem; text-align: center; }
+.qr-panel img { display: block; width: 100%; max-width: 13rem; margin: 0 auto 1rem; }
+.qr-panel p { margin: 0; font-size: .85rem; overflow-wrap: anywhere; }
+.setup-instructions { color: var(--muted); line-height: 1.6; }
+.setup-card form { max-width: 30rem; }
+@media (max-width: 620px) {
+    .setup-card { padding: 1.5rem; }
+    .setup-layout { grid-template-columns: 1fr; gap: 1rem; }
+}

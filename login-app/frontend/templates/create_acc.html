@@ -3,34 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/create_acc.css') }}">
     <title>Create Account</title>
 </head>
-<body>
-    <header>
-        <h1>Create a New Account</h1>
-    </header>
+<body class="auth-page">
+    <main class="auth-card">
+        <div class="brand-mark">SA</div>
+        <header class="page-heading">
+            <p class="eyebrow">SECURITY APP</p>
+            <h1>Create your account</h1>
+            <p>Get started with a secure account in a few steps.</p>
+        </header>
 
-    <main>
+        {% if error %}
+            <p class="alert" role="alert">{{ error }}</p>
+        {% endif %}
+
         <form id="create-account-form" method="POST" action="{{ url_for('register') }}">
-            <div>
-                <p>Full Name</p>
-                <input type="text" name="name" placeholder="John Doe" required>
+            <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" type="text" name="name" placeholder="John Doe" required>
             </div>
-            <div>
-                <p>E-Mail</p>
-                <input type="email" name="email" placeholder="example@email.com" required>
+            <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" type="email" name="email" placeholder="you@example.com" required>
             </div>
-            <div>
-                <p>Password</p>
-                <input type="text" name="password" placeholder="••••••••" required>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="At least 8 characters" required>
             </div>
-            <button type="submit">Create Account</button>
+            <button class="primary-button" type="submit">Create account</button>
         </form>
+        <p class="form-footer">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
     </main>
-
-    <footer>
-        <p>&copy; 2026 My Login Page</p>
-    </footer>
 </body>
 </html>

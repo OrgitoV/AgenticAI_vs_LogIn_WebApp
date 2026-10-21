@@ -1,0 +1,8 @@
+@import url("login.css");
+
+#totp_code {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: .35em;
+}

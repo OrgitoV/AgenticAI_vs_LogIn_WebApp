@@ -1,0 +1,23 @@
+@import url("dashboard.css");
+
+.settings-card {
+    width: min(100%, 58rem);
+    margin: 0 auto;
+    padding: 0 0 1.5rem;
+    background: transparent;
+    box-shadow: none;
+}
+.settings-card .topbar { margin-bottom: 1.25rem; }
+.settings-section {
+    margin-bottom: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: var(--white);
+    box-shadow: 0 .7rem 2rem rgba(15, 30, 63, .07);
+}
+.settings-section h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+.detail-row { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.detail-row:last-child { border-bottom: 0; }
+.detail-row span, .muted { color: var(--muted); }
+.settings-section .primary-button { width: auto; margin-top: .5rem; }
+.settings-card > form { display: block; }
