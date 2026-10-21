@@ -14,6 +14,9 @@ import sqlite3
 import base64
 import io
 import qrcode
+##################################################
+# For Example: https://github.com/miguelgrinberg/two-factor-auth-flask/blob/master/app.py
+##################################################
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "app.db"
@@ -67,7 +70,8 @@ def login():
                     session['authenticated'] = True
 
                     return redirect(url_for('dashboard'))
-                    
+                    # CONTINUE HERE & TOTP VERIFY PAGE
+                     
 
     return render_template('login.html')
 
