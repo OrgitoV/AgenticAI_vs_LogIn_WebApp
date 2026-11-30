@@ -21,3 +21,8 @@
 .detail-row span, .muted { color: var(--muted); }
 .settings-section .primary-button { width: auto; margin-top: .5rem; }
 .settings-card > form { display: block; }
+.disable-mfa-form { max-width: 22rem; margin-top: 1rem; }
+.disable-mfa-form .field { display: grid; gap: .45rem; margin-bottom: .75rem; }
+.disable-mfa-form input { width: 100%; }
+.recovery-codes { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--background); }
+.recovery-codes ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding-left: 1.25rem; }

@@ -1,6 +1,7 @@
 flask
 flask-limiter
 flask-mail
+flask-wtf
 pyotp
 bcrypt
 pyjwt

@@ -20,6 +20,7 @@
         {% endif %}
 
         <form id="create-account-form" method="POST" action="{{ url_for('register') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="field">
                 <label for="name">Full name</label>
                 <input id="name" type="text" name="name" placeholder="John Doe" required>

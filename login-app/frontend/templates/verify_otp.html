@@ -20,11 +20,20 @@
             {% endif %}
 
             <form id="verify-totp-form" method="POST" action="{{ url_for('verify_totp') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="field">
                     <label for="totp_code">Authenticator code</label>
                     <input id="totp_code" type="text" name="totp_code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
                 </div>
                 <button class="primary-button" type="submit">Verify code</button>
+            </form>
+            <form method="POST" action="{{ url_for('verify_totp') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="field">
+                    <label for="recovery_code">Or use a recovery code</label>
+                    <input id="recovery_code" type="text" name="recovery_code" autocomplete="off" placeholder="ABCD-EFGH-IJKL">
+                </div>
+                <button class="text-button" type="submit">Use recovery code</button>
             </form>
         </main>
     </body>
