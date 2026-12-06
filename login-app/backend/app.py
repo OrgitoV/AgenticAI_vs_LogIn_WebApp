@@ -32,11 +32,10 @@ app = Flask(
     static_folder='../frontend/static'
 )
 
-app.config['SECRET_KEY'] = os.environ.get('FLASK_SECRET_KEY')
-if not app.config['SECRET_KEY']:
-    if os.environ.get('FLASK_ENV') == 'production':
-        raise RuntimeError('FLASK_SECRET_KEY must be set in production')
-    app.config['SECRET_KEY'] = 'development-only-key_MUST-CHANGE'
+secret_key = os.environ.get('FLASK_SECRET_KEY')
+if not secret_key or not secret_key.strip():
+    raise RuntimeError('FLASK_SECRET_KEY must be set')
+app.config['SECRET_KEY'] = secret_key
 
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,

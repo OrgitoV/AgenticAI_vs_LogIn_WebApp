@@ -3,8 +3,10 @@
 ### Setup
 
 1. Create the environment file:
-   - Copy `backend/.env.example` to `backend/.env`
-   - Replace `FLASK_SECRET_KEY` with a long random value
+   - Create `backend/.env` (it is ignored by Git)
+   - Set `FLASK_SECRET_KEY` to a unique random value. Generate one with
+     `py -c "import secrets; print(secrets.token_hex(32))"`
+   - Set `FLASK_ENV=development` and `APP_BASE_URL=http://127.0.0.1:5000`
 2. Install dependencies:
    - `py -m pip install -r login-app/backend/requirements.txt`
 3. Initialize the database:
@@ -39,8 +41,8 @@ For local testing, start Mailpit in a terminal:
 docker run --rm --name login-app-mailpit -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/mailpit
 ```
 
-Keep the app's default SMTP settings (or copy the values from
-`backend/.env.example`). Open `http://127.0.0.1:8025` to view captured mail.
+Keep the app's default SMTP settings, or override the `MAIL_*` variables in
+`backend/.env`. Open `http://127.0.0.1:8025` to view captured mail.
 Use a test account and a disposable email address; Mailpit captures mail
 locally and does not deliver it to a real inbox. If Mailpit is not running,
 the app logs a delivery error and does not leave a usable reset token.
